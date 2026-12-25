@@ -17,3 +17,13 @@ output "public_subnet_id" {
   description = "The ID of the Public Subnet."
   value       = module.vpc.public_subnet_id
 }
+
+output "public_instance_id" {
+  description = "The ID of the public ec2."
+  value       = module.compute.public_instance_id
+}
+
+output "public_instance_ip" {
+  description = "The IP address of the public ec2."
+  value       = module.compute.public_instance_ip
+}

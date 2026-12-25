@@ -8,3 +8,12 @@ module "vpc" {
 module "iam" {
   source = "./modules/auth"
 }
+
+module "compute" {
+  source = "./modules/compute"
+
+  vpc_id                    = module.vpc.vpc_id
+  public_subnet_id          = module.vpc.public_subnet_id
+  iam_instance_profile_name = module.iam.ssm_profile_name
+  instance_type             = var.ec2_instance_type
+}

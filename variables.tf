@@ -44,3 +44,13 @@ variable "public_subnet_cidr" {
     error_message = "The CIDR Block must be a vaild IPv4 address."
   }
 }
+
+variable "ec2_instance_type" {
+  description = "The type of ec2 instance."
+  type        = string
+
+  validation {
+    condition     = contains(["t2.micro", "t3.micro"], var.ec2_instance_type)
+    error_message = "The instance type must be either 't2.micro' or 't3.micro'."
+  }
+}
