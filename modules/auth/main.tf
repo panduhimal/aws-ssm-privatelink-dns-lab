@@ -1,4 +1,4 @@
-resource "aws_role" "ssm_role" {
+resource "aws_iam_role" "ssm_role" {
   name = "ec2_ssm_role"
 
   assume_role_policy = jsonencode({
