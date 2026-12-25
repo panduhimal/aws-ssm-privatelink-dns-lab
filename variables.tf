@@ -35,3 +35,12 @@ variable "vpc_cidr_block" {
   }
 }
 
+variable "public_subnet_cidr" {
+  description = "The CIDR Block for the Public Subnet."
+  type        = string
+
+  validation {
+    condition     = can(cidrhost(var.public_subnet_cidr, 0))
+    error_message = "The CIDR Block must be a vaild IPv4 address."
+  }
+}
