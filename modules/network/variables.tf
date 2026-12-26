@@ -18,6 +18,16 @@ variable "public_subnet_cidr" {
   }
 }
 
+variable "private_subnet_cidr" {
+  description = "The CIDR Block for the Private Subnet."
+  type        = string
+
+  validation {
+    condition     = can(cidrhost(var.private_subnet_cidr, 0))
+    error_message = "The CIDR Block must be a vaild IPv4 address."
+  }
+}
+
 variable "project_prefix" {
   description = "The project name."
   type        = string
