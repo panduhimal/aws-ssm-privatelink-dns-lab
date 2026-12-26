@@ -38,3 +38,8 @@ variable "iam_role_flow_logs_arn" {
   type        = string
 }
 
+variable "private_sg_id" {
+  description = "The ID of the private security group."
+  type        = string
+}
+
