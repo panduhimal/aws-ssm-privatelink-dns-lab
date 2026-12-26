@@ -3,6 +3,9 @@ module "vpc" {
 
   vpc_cidr_block     = var.vpc_cidr_block
   public_subnet_cidr = var.public_subnet_cidr
+
+  project_prefix         = var.project_prefix
+  iam_role_flow_logs_arn = module.iam.iam_role_flow_logs_arn
 }
 
 module "iam" {
