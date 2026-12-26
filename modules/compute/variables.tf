@@ -8,6 +8,11 @@ variable "public_subnet_id" {
   type        = string
 }
 
+variable "private_subnet_id" {
+  description = "The ID of the Private Subnet."
+  type        = string
+}
+
 variable "iam_instance_profile_name" {
   description = "The name of ec2 instance profile."
   type        = string
