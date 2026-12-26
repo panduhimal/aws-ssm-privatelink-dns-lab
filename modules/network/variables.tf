@@ -17,3 +17,14 @@ variable "public_subnet_cidr" {
     error_message = "The CIDR Block must be a vaild IPv4 address."
   }
 }
+
+variable "project_prefix" {
+  description = "The project name."
+  type        = string
+}
+
+variable "iam_role_flow_logs_arn" {
+  description = "The arn of iam role for flow logs."
+  type        = string
+}
+
