@@ -1,5 +1,5 @@
 resource "aws_iam_role" "ssm_role" {
-  name = "ec2_ssm_role"
+  name = "${var.project_prefix}_ec2_ssm_role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -21,12 +21,12 @@ resource "aws_iam_role_policy_attachment" "ssm_attach" {
 }
 
 resource "aws_iam_instance_profile" "ssm_profile" {
-  name = "ec2-ssm-profile"
+  name = "${var.project_prefix}_ec2_ssm_profile"
   role = aws_iam_role.ssm_role.name
 }
 
 resource "aws_iam_role" "flow_logs" {
-  name = "vpc-flow-logs"
+  name = "${var.project_prefix}_vpc_flow_logs"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
