@@ -30,7 +30,7 @@ output "public_instance_ip" {
 
 output "private_rt_id" {
   description = "The ID of the Private Route Table."
-  value       = module.vpc.public_rt_id
+  value       = module.vpc.private_rt_id
 }
 
 output "private_subnet_id" {
