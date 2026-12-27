@@ -7,8 +7,6 @@ module "vpc" {
 
   project_prefix         = var.project_prefix
   iam_role_flow_logs_arn = module.iam.iam_role_flow_logs_arn
-
-  private_sg_id = module.compute.allow_outbound_https_sg_id
 }
 
 module "iam" {
