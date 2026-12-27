@@ -21,4 +21,6 @@ module "compute" {
   private_subnet_id         = module.vpc.private_subnet_id
   iam_instance_profile_name = module.iam.ssm_profile_name
   instance_type             = var.ec2_instance_type
+
+  depends_on = [module.vpc]
 }
